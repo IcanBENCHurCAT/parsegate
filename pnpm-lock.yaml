@@ -16,19 +16,19 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.11
-        version: 2.1.11(hono@4.13.22)
+        version: 2.1.11(hono@4.13.23)
       '@x402/avm':
-        specifier: ^2.32.0
-        version: 2.32.0
+        specifier: ^2.33.0
+        version: 2.33.0
       '@x402/core':
-        specifier: ^2.32.0
-        version: 2.32.0
+        specifier: ^2.33.0
+        version: 2.33.0
       '@x402/extensions':
-        specifier: ^2.32.0
-        version: 2.32.0(typescript@5.9.3)
+        specifier: ^2.33.0
+        version: 2.33.0(typescript@5.9.3)
       '@x402/hono':
-        specifier: ^2.32.0
-        version: 2.32.0(hono@4.13.22)(typescript@5.9.3)
+        specifier: ^2.33.0
+        version: 2.33.0(hono@4.13.23)(typescript@5.9.3)
       algosdk:
         specifier: ^3.9.0
         version: 3.9.0
@@ -45,8 +45,8 @@ importers:
         specifier: ^4.4.0
         version: 4.4.0
       hono:
-        specifier: ^4.13.22
-        version: 4.13.22
+        specifier: ^4.13.23
+        version: 4.13.23
       mammoth:
         specifier: ^1.13.0
         version: 1.13.0
@@ -683,19 +683,19 @@ packages:
   '@vitest/utils@4.1.12':
     resolution: {integrity: sha512-Q3awXrwOfEV+qc3WmO5ONyE0yO7Q1gQ9/oyHxGLZ/pl7N3NO/ZztqQwKLuwMkV+CA1JYSIeO3gkHnRDIo4AVaA==}
 
-  '@x402/avm@2.32.0':
-    resolution: {integrity: sha512-hgiuX9Tx+EtNakXSmGMswYuAn+2qAP1A+ROSaJb1xg8KPed8ufacjBZl3yXDWtHfKrpm8A0H7b/KpyACknyBDg==}
+  '@x402/avm@2.33.0':
+    resolution: {integrity: sha512-hz0VpgFP+oFeKOoKFStfa4nFeo+rSsVMbgpBL733+0pNK2X6QCtX9XFrPBMhnQnGGZihoWcfr1bS0QeSpfWiag==}
 
-  '@x402/core@2.32.0':
-    resolution: {integrity: sha512-HyS8vbaR3XP79EIATKGMt8eL0Ql46yrfVDrtv1Inmlx4qJl4NU61cJmTh/pSGOCJIeb7ETNhWR/GQ4XsWZcQIA==}
+  '@x402/core@2.33.0':
+    resolution: {integrity: sha512-F25PMAxQjcxvqg9ZqpQlyevOhvY2nRRkXBaRIP02wnG2fmVKjEMjChW3t22QBom8HmLolUJf3JfKNW+BmjPqHA==}
 
-  '@x402/extensions@2.32.0':
-    resolution: {integrity: sha512-bvhqNqCjmULkjCpjM1fJvDfoL8tzp1IFcMTXN7QJTwqM22ucNe8B4UefKeQOCpjJ3tuIEbp8k9A0fR0CiYtjrQ==}
+  '@x402/extensions@2.33.0':
+    resolution: {integrity: sha512-8zpSf5ooIgUdGrS2IwmNnUS6LY/L5zqkMlu3bDwbCsTPHKFPVPs1P6S6YJEZ8KFAENVL7EBOCBEXhGhCicyKOg==}
 
-  '@x402/hono@2.32.0':
-    resolution: {integrity: sha512-afLNgcwgaO0384EWGl6JzLQn1fQbyr0dmiBJ1wYgNDPW5G047GIW9ST3dV7UNjrEvxyRLztrftv7k/GJEh9B3Q==}
+  '@x402/hono@2.33.0':
+    resolution: {integrity: sha512-HKNOxBAgwPyrKd9DI+Rs3JOREs9gp50ECNFmYrpLyNhP8qAvdu6M8QYPJrVu/b8Uwjvl4WVXaBkbzs9XypPAOA==}
     peerDependencies:
-      '@x402/paywall': ^2.32.0
+      '@x402/paywall': ^2.33.0
       hono: '>=4.13.7 <5.0.0'
     peerDependenciesMeta:
       '@x402/paywall':
@@ -1217,8 +1217,8 @@ packages:
   hi-base32@0.5.1:
     resolution: {integrity: sha512-EmBBpvdYh/4XxsnUybsPag6VikPYnN30td+vQk+GI3qpahVEG9+gTkG0aXVxTjBqQ5T6ijbWIu77O+C5WFWsnA==}
 
-  hono@4.13.22:
-    resolution: {integrity: sha512-wncKd5/40Pj8grx0RZ2fgNIicFEmVFwIHT5UFLTnphR8I6AQWFf9c2JoM6ZJ9g8y4pMzg3sNlCVNe0m2Yclg0Q==}
+  hono@4.13.23:
+    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
     engines: {node: '>=16.9.0'}
 
   html-escaper@2.0.2:
@@ -2263,9 +2263,9 @@ snapshots:
       lodash.isundefined: 3.0.1
       lodash.uniq: 4.5.0
 
-  '@hono/node-server@2.1.11(hono@4.13.22)':
+  '@hono/node-server@2.1.11(hono@4.13.23)':
     dependencies:
-      hono: 4.13.22
+      hono: 4.13.23
 
   '@humanwhocodes/config-array@0.13.0':
     dependencies:
@@ -2637,21 +2637,21 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.1.1
 
-  '@x402/avm@2.32.0':
+  '@x402/avm@2.33.0':
     dependencies:
       '@algorandfoundation/algokit-utils': 10.0.0-alpha.46
-      '@x402/core': 2.32.0
+      '@x402/core': 2.33.0
 
-  '@x402/core@2.32.0':
+  '@x402/core@2.33.0':
     dependencies:
       zod: 4.6.7
 
-  '@x402/extensions@2.32.0(typescript@5.9.3)':
+  '@x402/extensions@2.33.0(typescript@5.9.3)':
     dependencies:
       '@noble/curves': 1.9.7
       '@scure/base': 1.2.6
       '@signinwithethereum/siwe': 4.2.1(viem@2.56.8(typescript@5.9.3)(zod@4.6.7))
-      '@x402/core': 2.32.0
+      '@x402/core': 2.33.0
       ajv: 8.20.0
       jose: 5.10.0
       tweetnacl: 1.0.3
@@ -2663,11 +2663,11 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@x402/hono@2.32.0(hono@4.13.22)(typescript@5.9.3)':
+  '@x402/hono@2.33.0(hono@4.13.23)(typescript@5.9.3)':
     dependencies:
-      '@x402/core': 2.32.0
-      '@x402/extensions': 2.32.0(typescript@5.9.3)
-      hono: 4.13.22
+      '@x402/core': 2.33.0
+      '@x402/extensions': 2.33.0(typescript@5.9.3)
+      hono: 4.13.23
     transitivePeerDependencies:
       - bufferutil
       - ethers
@@ -3260,7 +3260,7 @@ snapshots:
 
   hi-base32@0.5.1: {}
 
-  hono@4.13.22: {}
+  hono@4.13.23: {}
 
   html-escaper@2.0.2: {}
 
