@@ -167,6 +167,24 @@ describe('POST /v1/detect', () => {
     expect(data.document.elements[0].type).toBe('heading');
   });
 
+  it.each([
+    'Metric | Score\n--- | ---:\nAccuracy | 0.91',
+    '| Metric | Score |\r\n| :--- | :---: |\r\n| Accuracy | 0.91 |',
+  ])('extracts an extensionless Markdown table: %s', async (content) => {
+    const fd = new FormData();
+    fd.append('file', makeBlob(content, 'results'));
+
+    const res = await app.request('/v1/detect', { method: 'POST', body: fd });
+    expect(res.status).toBe(200);
+    const data = await res.json();
+    expect(data.triage).toMatchObject({ format: 'md', detectedBy: 'content-analysis' });
+    expect(data.document.elements).toEqual([
+      expect.objectContaining({
+        type: 'table', headers: ['Metric', 'Score'], rows: [['Accuracy', '0.91']],
+      }),
+    ]);
+  });
+
   it('detects plain text when no markdown patterns', async () => {
     const fd = new FormData();
     fd.append(
