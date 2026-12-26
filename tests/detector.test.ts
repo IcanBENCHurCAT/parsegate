@@ -157,6 +157,26 @@ describe('detectFormat — content analysis', () => {
     expect(r.detectedBy).toBe('content-analysis');
   });
 
+  it('counts an escaped pipe as part of the table header cell', () => {
+    const content = 'Results\n\nMean \\| error | Score\n--- | ---\nA | 0.91';
+    expect(detectFormat(Buffer.from(content)).format).toBe('md');
+  });
+
+  it.each([
+    'Metric | Score\nAccuracy | 0.91',
+    'Metric | Score\n--- | units',
+    'Metric | Score\n--- | --- | ---',
+    'Metric | Score\nAccuracy | 0.91\n--- | ---',
+    'Metric | Score\n\n--- | ---',
+    '--- | ---',
+  ])('keeps non-table pipe text as plain text: %s', (content) => {
+    expect(detectFormat(Buffer.from(content)).format).toBe('txt');
+  });
+
+  it('keeps the explicit text extension even for a Markdown table', () => {
+    expect(detectFormat(Buffer.from('Metric | Score\n--- | ---'), 'results.txt').format).toBe('txt');
+  });
+
   it('falls back to plain text when no markdown patterns', () => {
     const r = detectFormat(Buffer.from('Just plain text, nothing fancy.'));
     expect(r.format).toBe('txt');
