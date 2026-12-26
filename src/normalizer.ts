@@ -254,10 +254,16 @@ const normalizeCSV: NormalizerFn = (buffer, triage) => {
   );
   doc.provenance.normalizer = 'csv';
 
-  const text = buffer.toString('utf8').trim();
-  if (!text) return doc;
+  // Tabs at the file boundaries can delimit empty TSV fields.
+  const text = buffer.toString('utf8');
+  const isPadding = (ch: string) => ch !== '\t' && /\s/.test(ch);
+  let start = 0;
+  let end = text.length;
+  while (start < end && isPadding(text[start])) start++;
+  while (end > start && isPadding(text[end - 1])) end--;
+  if (start === end) return doc;
 
-  const csvLines = text.split(/\r?\n/);
+  const csvLines = text.slice(start, end).split(/\r?\n/);
 
   // Detect delimiter
   let delimiter = ',';

@@ -41,6 +41,10 @@ const cases = [
     headers: ['Part', 'Description'], values: ['A', '6" tube'], delimiter: ',' },
   { name: 'an empty trailing field', header: 'Part,Description', row: 'A,',
     headers: ['Part', 'Description'], values: ['A', ''], delimiter: ',' },
+  { name: 'an empty first TSV header', header: '\tDescription', row: 'A\tblue',
+    headers: ['', 'Description'], values: ['A', 'blue'], delimiter: '\t' },
+  { name: 'an empty final TSV field', header: 'Part\tDescription', row: 'A\t',
+    headers: ['Part', 'Description'], values: ['A', ''], delimiter: '\t' },
 ] as const;
 
 describe.each(['\n', '\r\n'])('single-line quoted CSV fields with %j line endings', (eol) => {
