@@ -15,6 +15,7 @@ import {
   defaultConfidenceForTier,
   ParsedDocument,
   } from './schema.js';
+import { splitTableRow, tableSeparatorWidth } from './markdown-table.js';
 import type { TriageResult } from './detector.js';
 
 // ─────────────────────────────────────────────────────────────────
@@ -103,45 +104,14 @@ const normalizeMarkdown: NormalizerFn = (buffer, triage) => {
     currentParagraph = [];
   };
 
-  // Split a GFM table row into trimmed cells. Strips the optional outer
-  // pipes and honors escaped pipes (\|) inside cells.
-  const splitTableRow = (line: string): string[] => {
-    const trimmed = line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '');
-    const cells: string[] = [];
-    let current = '';
-    for (let i = 0; i < trimmed.length; i++) {
-      const ch = trimmed[i];
-      if (ch === '\\' && trimmed[i + 1] === '|') {
-        current += '|';
-        i++;
-      } else if (ch === '|') {
-        cells.push(current.trim());
-        current = '';
-      } else {
-        current += ch;
-      }
-    }
-    cells.push(current.trim());
-    return cells;
-  };
-
-  // A GFM separator row: every cell is made of dashes with optional
-  // leading/trailing alignment colons (---, :---, ---:, :---:), at least
-  // one dash per cell, and at least one cell.
-  const isSeparatorRow = (line: string): boolean => {
-    const cells = splitTableRow(line);
-    return cells.length >= 1 && cells.every((c) => /^:?-+:?$/.test(c));
-  };
-
   const flushTable = () => {
     if (currentTableLines.length === 0) return;
     const tableLines = currentTableLines;
     currentTableLines = [];
 
     // A real GFM table needs a header row followed by a separator row.
-    if (tableLines.length >= 2 && isSeparatorRow(tableLines[1])) {
-      // The separator defines the canonical column count.
-      const colCount = Math.max(splitTableRow(tableLines[1]).length, 1);
+    const colCount = tableLines.length >= 2 ? tableSeparatorWidth(tableLines[1]) : 0;
+    if (colCount > 0) {
       const normalizeCells = (line: string): string[] => {
         const cells = splitTableRow(line).slice(0, colCount);
         while (cells.length < colCount) cells.push('');
