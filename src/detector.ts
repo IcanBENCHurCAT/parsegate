@@ -14,6 +14,8 @@
  *   PDF (scanned)    → mark scanned, route to external OCR (no OCR call yet)
  */
 
+import { splitTableRow, tableSeparatorWidth } from './markdown-table.js';
+
 export interface TriageResult {
   format: string;
   tier: 'text' | 'structured' | 'scanned' | 'unknown';
@@ -94,6 +96,23 @@ function estimatePages(buffer: Buffer, format: string): number {
   }
 }
 
+function hasMarkdownTable(text: string): boolean {
+  if (!text.includes('|')) return false;
+
+  // The normalizer looks for a header and separator at the start of a run of pipe rows.
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i + 1 < lines.length; i++) {
+    const header = lines[i];
+    const separator = lines[i + 1];
+    if (!header.includes('|') || !separator.includes('|')) continue;
+    if (i > 0 && lines[i - 1].includes('|')) continue;
+
+    const width = tableSeparatorWidth(separator);
+    if (width > 0 && splitTableRow(header).length === width) return true;
+  }
+  return false;
+}
+
 /**
  * Analyse raw text content to distinguish markdown from plain text.
  */
@@ -119,7 +138,7 @@ function analyzeContent(buffer: Buffer): { format: string } {
       /^>{1,3}\s.+$/m,           // Blockquotes
     ];
 
-    if (markdownPatterns.some((p) => p.test(text))) {
+    if (markdownPatterns.some((p) => p.test(text)) || hasMarkdownTable(text)) {
       return { format: 'md' };
     }
 
