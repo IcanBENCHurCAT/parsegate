@@ -68,4 +68,39 @@ describe('Markdown table pipe boundaries', () => {
       }),
     ]);
   });
+
+  it('keeps a pipe in an ATX heading before a separate paragraph', async () => {
+    const content = '# Setup | Quick start\n\nFollow these steps.';
+
+    expect((await parseMarkdown(content)).elements).toEqual([
+      expect.objectContaining({ type: 'heading', level: 1, text: 'Setup | Quick start' }),
+      expect.objectContaining({ type: 'paragraph', text: 'Follow these steps.' }),
+    ]);
+  });
+
+  it('keeps ordinary tables on either side of an ATX heading with a pipe', async () => {
+    const content = [
+      '| Before |',
+      '| --- |',
+      '| first |',
+      '# Setup | Quick start',
+      '| After |',
+      '| --- |',
+      '| last |',
+    ].join('\n');
+
+    expect((await parseMarkdown(content)).elements).toEqual([
+      expect.objectContaining({ type: 'table', headers: ['Before'], rows: [['first']] }),
+      expect.objectContaining({ type: 'heading', level: 1, text: 'Setup | Quick start' }),
+      expect.objectContaining({ type: 'table', headers: ['After'], rows: [['last']] }),
+    ]);
+  });
+
+  it('keeps a pipe heading inside a fenced block as literal text', async () => {
+    const content = ['```markdown', '# Setup | Quick start', '```'].join('\n');
+
+    expect((await parseMarkdown(content)).elements).toEqual([
+      expect.objectContaining({ type: 'paragraph', text: content }),
+    ]);
+  });
 });

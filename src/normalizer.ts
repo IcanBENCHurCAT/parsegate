@@ -189,8 +189,10 @@ const normalizeMarkdown: NormalizerFn = (buffer, triage) => {
       continue;
     }
 
+    const headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
+
     // GFM table row: any line containing a pipe character.
-    if (line.includes('|')) {
+    if (!headingMatch && line.includes('|')) {
       flushParagraph();
       currentTableLines.push(line);
       continue;
@@ -198,7 +200,6 @@ const normalizeMarkdown: NormalizerFn = (buffer, triage) => {
     flushTable();
 
     // ATX heading detection: # ... ######
-    const headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
     if (headingMatch) {
       flushParagraph();
       doc.elements.push({
