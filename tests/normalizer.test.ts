@@ -411,6 +411,16 @@ describe('normalize — CSV', () => {
     expectTable(doc.elements[0], ['col_a', 'col_b'], [], 1.0);
   });
 
+  it('keeps a final TSV row of empty cells before trailing blank lines', () => {
+    const buffer = Buffer.from('A\tB\tC\r\n1\t2\t3\r\n\t\t\r\n\r\n');
+    const doc = normalize(buffer, detectFormat(buffer, 'data.tsv'));
+
+    expectTable(doc.elements[0], ['A', 'B', 'C'], [
+      ['1', '2', '3'],
+      ['', '', ''],
+    ], 1.0);
+  });
+
   it('detects tab delimiter in TSV files', () => {
     const tsv = 'name\tage\tcity\nJohn\t30\tNYC\nJane\t25\tLA';
     const triage = detectFormat(Buffer.from(tsv), 'data.tsv');
