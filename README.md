@@ -134,7 +134,8 @@ The `/v1/parse/async` endpoint allows you to submit documents for asynchronous p
 
 - **API framework:** Hono
 - **Payments:** x402 (Coinbase facilitator / Algorand)
-- **Parsers:** mammoth (docx), exceljs (xlsx), pdf-parse (PDF), unified/remark (md), epub (epub)
+- **Parsers:** mammoth (docx), exceljs (xlsx), unified/remark (md), epub (epub)
+- **Local PDF normalization:** decodes raw PDF bytes as UTF-8 and groups the result into rough chunks. The output can include PDF syntax.
 - **Validation:** Zod
 - **Runtime:** Node.js 20+
 
