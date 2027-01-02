@@ -38,15 +38,15 @@
     "pdf-parse": "^1.1.1",
     "remark-parse": "^11.0.0",
     "remark-stringify": "^11.0.0",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "unified": "^11.0.5"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
     "@types/node": "^20.0.0",
     "@types/supertest": "^7.2.1",
-    "@typescript-eslint/eslint-plugin": "^8.77.0",
-    "@typescript-eslint/parser": "^8.77.0",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
     "@vitest/coverage-v8": "^4.1.12",
     "@eslint/js": "^9.39.5",
     "eslint": "^9.39.5",
